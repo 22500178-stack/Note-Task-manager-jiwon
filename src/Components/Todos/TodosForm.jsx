@@ -10,15 +10,18 @@ function TodoForm({ selectedTodo, closeForm }) {
     const { todos, UpdateTodo, addTodo, softDelTodo } = UseTodo();
     const [text, setText] = useState("");
     const [category, setCategory] = useState(TODO_CATEGORIES[0]); // 기본값 "업무"
+    const [dueDate, setDueDate] = useState(""); 
     const [isDetailsOpen, setIsDetailsOpen] = useState(false);
 
     useEffect(() => {
         if (selectedTodo) {
             setText(selectedTodo.text || "");
             setCategory(selectedTodo.category || TODO_CATEGORIES[0]);
+            setDueDate(selectedTodo.dueDate || "");
         } else {
             setText("");
             setCategory(TODO_CATEGORIES[0]);
+            setDueDate("");
         }
     }, [selectedTodo]);
 
@@ -38,12 +41,13 @@ function TodoForm({ selectedTodo, closeForm }) {
         if (!text.trim()) return;
 
         if (selectedTodo) {
-            UpdateTodo(selectedTodo.id, { text, category });
+            UpdateTodo(selectedTodo.id, { text, category, dueDate });
         } else {
             addTodo({
                 id: Date.now(),
                 text,
                 category,
+                dueDate,
                 createdAt: new Date().toISOString(),
                 lastUpdateAt: new Date().toISOString(),
                 isPinned: false,
@@ -115,7 +119,18 @@ function TodoForm({ selectedTodo, closeForm }) {
                             </option>
                         ))}
                     </select>
+                    {/* 마감일자 선택 달력 */}
+                    <div className="flex items-center gap-2">
+                        <label className="text-xs font-semibold text-gray-600 dark:text-gray-300">마감일</label>
+                        <input
+                            type="date"
+                            value={dueDate}
+                            onChange={(e) => setDueDate(e.target.value)}
+                            className="text-xs px-2.5 py-1.5 rounded-lg bg-gray-100 dark:bg-white/10 text-gray-800 dark:text-gray-100 border border-gray-200 dark:border-white/10 outline-none focus:ring-2 focus:ring-[#ea105c]/40 cursor-pointer"
+                        />
+                    </div>
                 </div>
+                
 
                 {/* Content Area */}
                 <textarea
