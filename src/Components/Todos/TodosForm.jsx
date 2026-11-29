@@ -4,18 +4,22 @@ import { RiCloseFill } from "react-icons/ri";
 import { BsThreeDotsVertical } from "react-icons/bs";
 import { useEffect, useState } from "react";
 import { UseTodo } from "../../Context/TodosContext";
+import { UseTodo, TODO_CATEGORIES } from "../../Context/TodosContext"; // TODO_CATEGORIES 추가
 import TodoDetails from "./TodosDetails";
 
 function TodoForm({ selectedTodo, closeForm }) {
     const { todos, UpdateTodo, addTodo, softDelTodo } = UseTodo();
     const [text, setText] = useState("");
+    const [category, setCategory] = useState(TODO_CATEGORIES[0]); // 기본값 "업무"
     const [isDetailsOpen, setIsDetailsOpen] = useState(false);
 
     useEffect(() => {
         if (selectedTodo) {
             setText(selectedTodo.text || "");
+            setCategory(selectedTodo.category || TODO_CATEGORIES[0]);
         } else {
             setText("");
+            setCategory(TODO_CATEGORIES[0]);
         }
     }, [selectedTodo]);
 
@@ -35,11 +39,12 @@ function TodoForm({ selectedTodo, closeForm }) {
         if (!text.trim()) return;
 
         if (selectedTodo) {
-            UpdateTodo(selectedTodo.id, { text });
+            UpdateTodo(selectedTodo.id, { text, category });
         } else {
             addTodo({
                 id: Date.now(),
                 text,
+                category,
                 createdAt: new Date().toISOString(),
                 lastUpdateAt: new Date().toISOString(),
                 isPinned: false,
@@ -95,6 +100,22 @@ function TodoForm({ selectedTodo, closeForm }) {
                             softDelete={handleSoftDelete}
                         />
                     )}
+                </div>
+
+                {/* 카테고리 선택 드롭다운 */}
+                <div className="flex items-center gap-2 px-4 pt-3">
+                    <label className="text-xs font-semibold text-gray-600 dark:text-gray-300">카테고리</label>
+                    <select
+                        value={category}
+                        onChange={(e) => setCategory(e.target.value)}
+                        className="text-xs px-2.5 py-1.5 rounded-lg bg-gray-100 dark:bg-white/10 text-gray-800 dark:text-gray-100 border border-gray-200 dark:border-white/10 outline-none focus:ring-2 focus:ring-[#ea105c]/40 cursor-pointer"
+                    >
+                        {TODO_CATEGORIES.map((cat) => (
+                            <option key={cat} value={cat} className="dark:bg-[#1e1e26]">
+                                {cat}
+                            </option>
+                        ))}
+                    </select>
                 </div>
 
                 {/* Content Area */}
