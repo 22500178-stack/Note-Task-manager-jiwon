@@ -128,6 +128,13 @@ function TodosCard({ todo, isRecycleBin }) {
                             {todo.text}
                         </h2>
 
+                        {/* 카테고리 뱃지 */}
+                        {todo.category && (
+                            <span className="shrink-0 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-pink-100 text-[#ea105c] dark:bg-pink-500/20 dark:text-pink-300">
+                                {todo.category}
+                            </span>
+                        )}
+
                     </div>
 
                     {todo.isPinned && (
