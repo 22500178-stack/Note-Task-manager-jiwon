@@ -8,6 +8,7 @@ import { RiCloseFill } from "react-icons/ri";
 import { LuNotebook } from "react-icons/lu";
 import TodosSideBar from './TodosSidebar'
 import { useKeyboardShortcuts } from "../../hooks/useKeyboardShortcuts";
+import { TodoContext, TODO_CATEGORIES } from "../../Context/TodosContext" // ✅ TODO_CATEGORIES 추가
 
 function TodosApp() {
 
@@ -16,6 +17,7 @@ function TodosApp() {
     const [isFormOpen, setIsFormOpen] = useState(false);
     const [isSideBarOpen, setIsSideBarOpen] = useState(false);
     const [activeFolder, setActiveFolder] = useState('All Tasks');
+    const [selectedCategory, setSelectedCategory] = useState("전체");
     const [searchInput, setSearchInput] = useState('');
     const [debouncedSearch, setDebouncedSearch] = useState('');
     const [activeFolderView, setActiveFolderView] = useState(
@@ -141,6 +143,30 @@ function TodosApp() {
                     <div className="flex items-center justify-center text-xs font-semibold h-6 text-white rounded px-3 cursor-pointer bg-[#ea105c]">
                         {activeFolderView}
                     </div>
+
+                    {/* 카테고리 필터 버튼 바 */}
+                    <div className="flex items-center gap-1.5 flex-wrap justify-center my-1">
+                        {["전체", ...TODO_CATEGORIES].map((cat) => (
+                            <button
+                                key={cat}
+                                onClick={() => setSelectedCategory(cat)}
+                                className={`px-3 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                                    selectedCategory === cat
+                                        ? "bg-[#ea105c] text-white shadow-sm"
+                                        : "bg-white dark:bg-[#25252f] text-gray-600 dark:text-gray-300 hover:bg-pink-50 dark:hover:bg-white/10"
+                                }`}
+                            >
+                                {cat}
+                            </button>
+                        ))}
+                    </div>
+
+                    {/* selectedCategory prop 추가 */}
+                    <TodosList
+                        activeFolder={activeFolder}
+                        searchInput={debouncedSearch}
+                        selectedCategory={selectedCategory}
+                    />
 
                     <TodosList activeFolder={activeFolder} searchInput={debouncedSearch} />
 
