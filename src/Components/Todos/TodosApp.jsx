@@ -1,5 +1,4 @@
 import { useEffect, useState, useRef } from "react"
-import { TodoContext } from "../../Context/TodosContext"
 import SearchBar from "../Common/SearchBar"
 import TodosList from "./TodosList"
 import TodosForm from "./TodosForm"
