@@ -2,7 +2,7 @@ import { UseTodo } from "../../Context/TodosContext";
 import TodosCard from "./TodosCard";
 import { LuInbox, LuListTodo } from "react-icons/lu";
 
-function TodosList({ activeFolder, searchInput }) {
+function TodosList({ activeFolder, searchInput, selectedCategory }) {
   const { todos, openForm } = UseTodo();
 
   const filteredTodos = todos.filter((todo) => {
@@ -14,18 +14,26 @@ function TodosList({ activeFolder, searchInput }) {
         ?.toLocaleLowerCase()
         .includes(searchInput.toLocaleLowerCase());
 
-    if (activeFolder === "All Tasks" || activeFolder === "All Tasks")
-      return !todo.isDeleted && matchSearch;
+    // 카테고리 일치 여부 확인 ("전체"면 무조건 true)
+    const matchCategory =
+      !selectedCategory ||
+      selectedCategory === "전체" ||
+      todo.category === selectedCategory;
+
+    if (activeFolder === "All Tasks")
+      return !todo.isDeleted && matchSearch && matchCategory;
     if (activeFolder === "Pinned Tasks")
-      return todo.isPinned && !todo.isDeleted && matchSearch;
+      return todo.isPinned && !todo.isDeleted && matchSearch && matchCategory;
     if (activeFolder === "Pending Tasks")
-      return !todo.isCompleted && !todo.isDeleted && matchSearch;
+      return !todo.isCompleted && !todo.isDeleted && matchSearch && matchCategory;
     if (activeFolder === "Completed Tasks")
-      return todo.isCompleted && !todo.isDeleted && matchSearch;
+      return todo.isCompleted && !todo.isDeleted && matchSearch && matchCategory;
     if (activeFolder === "Locked Tasks")
-      return todo.isLocked && !todo.isDeleted && matchSearch;
-    if (activeFolder === "Recycle Bin") return todo.isDeleted && matchSearch;
-    return !todo.isDeleted && matchSearch;
+      return todo.isLocked && !todo.isDeleted && matchSearch && matchCategory;
+    if (activeFolder === "Recycle Bin")
+      return todo.isDeleted && matchSearch && matchCategory;
+
+    return !todo.isDeleted && matchSearch && matchCategory;
   });
 
   if (filteredTodos.length === 0) {

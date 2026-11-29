@@ -128,6 +128,13 @@ function TodosCard({ todo, isRecycleBin }) {
                             {todo.title}
                         </h2>
 
+                        {/* 카테고리 뱃지 */}
+                        {todo.category && (
+                            <span className="shrink-0 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-pink-100 text-[#ea105c] dark:bg-pink-500/20 dark:text-pink-300">
+                                {todo.category}
+                            </span>
+                        )}
+
                     </div>
 
                     {todo.isPinned && (
@@ -164,7 +171,10 @@ function TodosCard({ todo, isRecycleBin }) {
                                     <BsCalendar2Check className="max-[550px]:text-[10px] font-bold" />
                                     {FormatDate(todo?.completedAt)}</span>
                             </div>
-                            : < span className="text-xs max-[550px]:text-[9px] font-semibold text-gray-700">{FormatDateShort(todo?.createdAt)}</span>
+                            : todo.dueDate && (
+                            < span className="text-xs max-[550px]:text-[9px] font-semibold text-gray-700">마감: {todo.dueDate}</span>
+                            )
+
                     )}
 
                     <div className="flex items-center gap-6  absolute right-0 bottom-0">
