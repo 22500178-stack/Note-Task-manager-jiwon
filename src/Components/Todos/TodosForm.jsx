@@ -3,7 +3,6 @@ import { GiCheckMark } from "react-icons/gi";
 import { RiCloseFill } from "react-icons/ri";
 import { BsThreeDotsVertical } from "react-icons/bs";
 import { useEffect, useState } from "react";
-import { UseTodo } from "../../Context/TodosContext";
 import { UseTodo, TODO_CATEGORIES } from "../../Context/TodosContext"; // TODO_CATEGORIES 추가
 import TodoDetails from "./TodosDetails";
 
