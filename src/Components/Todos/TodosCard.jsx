@@ -171,7 +171,10 @@ function TodosCard({ todo, isRecycleBin }) {
                                     <BsCalendar2Check className="max-[550px]:text-[10px] font-bold" />
                                     {FormatDate(todo?.completedAt)}</span>
                             </div>
-                            : < span className="text-xs max-[550px]:text-[9px] font-semibold text-gray-700">{FormatDateShort(todo?.createdAt)}</span>
+                            : todo.dueDate && (
+                            < span className="text-xs max-[550px]:text-[9px] font-semibold text-gray-700">마감: {todo.dueDate}</span>
+                            )
+
                     )}
 
                     <div className="flex items-center gap-6  absolute right-0 bottom-0">
