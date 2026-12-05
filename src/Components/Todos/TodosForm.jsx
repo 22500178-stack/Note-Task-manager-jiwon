@@ -126,7 +126,7 @@ function TodoForm({ selectedTodo, closeForm }) {
                             type="date"
                             value={dueDate}
                             onChange={(e) => setDueDate(e.target.value)}
-                            className="text-xs px-2.5 py-1.5 rounded-lg bg-gray-100 dark:bg-white/10 text-gray-800 dark:text-gray-100 border border-gray-200 dark:border-white/10 outline-none focus:ring-2 focus:ring-[#ea105c]/40 cursor-pointer"
+                            className="text-xs px-2.5 py-1.5 rounded-lg bg-gray-100 dark:bg-white/10 text-gray-800 dark:text-gray-100 border border-gray-200 dark:border-white/10 outline-none focus:ring-2 focus:ring-[#78927A]/40 cursor-pointer"
                         />
                     </div>
                 </div>
