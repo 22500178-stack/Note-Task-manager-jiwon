@@ -96,7 +96,7 @@ function NoteCard({ note, isRecycleBin }) {
         sm:min-w-[100px] md:min-w-[110px] lg:min-w-[140px] xl:min-w-[170px]
         animate-fadeIn
         ${!isRecycleBin
-                        ? "hover:bg-blue-50 dark:hover:bg-[#2c2c38]"
+                        ? "hover:bg-[#E9DDCC] dark:hover:bg-[#2c2c38]"
                         : "opacity-80 cursor-not-allowed"
                     }
     `}
@@ -126,7 +126,7 @@ function NoteCard({ note, isRecycleBin }) {
 
                     {note.isPinned && (
                         <SiPinboard
-                            className="text-lg sm:text-xl text-[#7d5dd3] transform scale-x-[-1] opacity-90 group-hover:opacity-100"
+                            className="text-lg sm:text-xl text-[#594437] transform scale-x-[-1] opacity-90 group-hover:opacity-100"
                         />
                     )}
 
@@ -150,7 +150,7 @@ function NoteCard({ note, isRecycleBin }) {
                                 className="cursor-pointer text-lg sm:text-xl text-gray-600 hover:text-blue-600 hover:scale-115 transition-transform duration-200"
                             />
                             <span
-                                className="absolute bottom-full left-1/1 -translate-x-1/2 mb-1.5 px-1 py-1 text-xs font-semibold text-white bg-[#7d5dd3] rounded-md shadow-[0px_0px_8px_2px_rgba(93,64,177,0.6)] opacity-0 scale-90 translate-y-1 group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 transition-all duration-300 ease-out pointer-events-none whitespace-nowrap"
+                                className="absolute bottom-full left-1/1 -translate-x-1/2 mb-1.5 px-1 py-1 text-xs font-semibold text-white bg-[#594437] rounded-md shadow-[0px_0px_8px_2px_rgba(89,68,55,0.6)] opacity-0 scale-90 translate-y-1 group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 transition-all duration-300 ease-out pointer-events-none whitespace-nowrap"
                             >
                                 Restore
                             </span>
@@ -168,12 +168,12 @@ function NoteCard({ note, isRecycleBin }) {
                                 {isHidden ? (
                                     <TiLockClosed
                                         onClick={handleLockToggle}
-                                        className="cursor-pointer text-md text-gray-600 hover:text-[#7d5dd3] hover:scale-120 transition-transform duration-200"
+                                        className="cursor-pointer text-md text-gray-600 hover:text-[#594437] hover:scale-120 transition-transform duration-200"
                                     />
                                 ) : (
                                     <TiLockOpen
                                         onClick={handleLockToggle}
-                                        className="cursor-pointer text-md text-gray-600 hover:text-[#7d5dd3] hover:scale-120 transition-transform duration-200"
+                                        className="cursor-pointer text-md text-gray-600 hover:text-[#594437] hover:scale-120 transition-transform duration-200"
                                     />
                                 )}
                                 <span
