@@ -9,7 +9,7 @@ import "./App.css";
 
 const TABS = [
   { id: "notes", label: "Notes", color: "#594437" },
-  { id: "todos", label: "Tasks", color: "#E11D74" },
+  { id: "todos", label: "Tasks", color: "#254F3C" },
 ];
 
 function AppShell() {
