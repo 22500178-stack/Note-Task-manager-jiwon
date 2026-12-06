@@ -193,7 +193,6 @@ function TodosCard({ todo, isRecycleBin }) {
                         {!isRecycleBin &&
 
                             <div className="relative group">
-                                {!todo.isCompleted &&
                                     <div>
                                         <MdEdit
                                             onClick={() => openForm(todo)}
@@ -205,7 +204,6 @@ function TodosCard({ todo, isRecycleBin }) {
                                             Edit
                                         </span>
                                     </div>
-                                }
                             </div>
                         }
 
