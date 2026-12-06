@@ -45,18 +45,8 @@ function TodosCard({ todo, isRecycleBin }) {
     // Lock feature handlers
     const handleLockToggle = (e) => {
         e.stopPropagation();
-
-        if (!todo.isLocked) {
-            // Not locked yet -> lock it now, no PIN needed to lock
-            toggleLock(todo.id);
-            setIsUnlocked(false);
-        } else if (isUnlocked) {
-            // Locked, but currently revealed -> just re-hide it, no PIN needed to hide
-            setIsUnlocked(false);
-        } else {
-            // Locked and hidden -> PIN needed to view it
-            setShowPinPrompt(true);
-        }
+        toggleLock(todo.id);
+        setIsUnlocked(false);
     };
 
     const handleCardClick = () => {
@@ -64,7 +54,7 @@ function TodosCard({ todo, isRecycleBin }) {
             setShowPinPrompt(true);
             return;
         }
-        if (!isRecycleBin && !todo.isCompleted && window.innerWidth <= 550) {
+        if (!isRecycleBin  && window.innerWidth <= 550) {
             openForm(todo);
         }
     };
@@ -95,7 +85,7 @@ function TodosCard({ todo, isRecycleBin }) {
                     sm:min-w-[100px] md:min-w-[110px] lg:min-w-[140px] xl:min-w-[170px]
                     animate-fadeIn
                     ${todo.isCompleted ? 'bg-gray-300 dark:bg-[#1e1e26]' : 'bg-white dark:bg-[#25252f]'}
-            ${!isRecycleBin && !todo?.isCompleted ? " hover:bg-red-100 dark:hover:bg-[#2c2020]" : "opacity-80 cursor-not-allowed"}
+            ${!isRecycleBin ? " hover:bg-red-100 dark:hover:bg-[#2c2020]" : "opacity-80 cursor-not-allowed"}
                 `}
             >
 
@@ -171,7 +161,7 @@ function TodosCard({ todo, isRecycleBin }) {
 
                         {!isRecycleBin && (
                             <div className="relative group">
-                                {isHidden ? (
+                                {todo.isLocked ? (
                                     <TiLockClosed
                                         onClick={handleLockToggle}
                                         className="cursor-pointer text-md text-gray-600 hover:text-[#ea105c] hover:scale-120 transition-transform duration-200"
@@ -185,7 +175,7 @@ function TodosCard({ todo, isRecycleBin }) {
                                 <span
                                     className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 px-1 py-1 text-xs font-semibold text-white bg-[#ea105c] rounded-md shadow-[0px_0px_8px_2px_rgba(234,16,92,0.5)] opacity-0 scale-90 translate-y-1 group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 transition-all duration-300 ease-out pointer-events-none whitespace-nowrap"
                                 >
-                                    {isHidden ? "Unlock" : "Lock"}
+                                    {todo.isLocked ? "Unlock" : "Lock"}
                                 </span>
                             </div>
                         )}
