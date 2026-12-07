@@ -52,18 +52,8 @@ function TodosCard({ todo, isRecycleBin }) {
   // Lock feature handlers
   const handleLockToggle = (e) => {
     e.stopPropagation();
-
-    if (!todo.isLocked) {
-      // Not locked yet -> lock it now, no PIN needed to lock
-      toggleLock(todo.id);
-      setIsUnlocked(false);
-    } else if (isUnlocked) {
-      // Locked, but currently revealed -> just re-hide it, no PIN needed to hide
-      setIsUnlocked(false);
-    } else {
-      // Locked and hidden -> PIN needed to view it
-      setShowPinPrompt(true);
-    }
+    toggleLock(todo.id);
+    setIsUnlocked(false);
   };
 
   const handleCardClick = () => {
@@ -71,7 +61,7 @@ function TodosCard({ todo, isRecycleBin }) {
       setShowPinPrompt(true);
       return;
     }
-    if (!isRecycleBin && !todo.isCompleted && window.innerWidth <= 550) {
+    if (!isRecycleBin && window.innerWidth <= 550) {
       openForm(todo);
     }
   };
@@ -88,22 +78,22 @@ function TodosCard({ todo, isRecycleBin }) {
       <div
         onClick={handleCardClick}
         className={`
-                    rounded-md 
-                    shadow-[-1px_2px_4px_rgba(0,0,0,0.3)]
-                    p-2
-                    relative 
-                    overflow-hidden 
-                    flex flex-col 
-                    items-center
-                    transition-all duration-300 ease-in-out
-                    cursor-pointer
-                    hover:-translate-y-0.5
-                    sm:h-[80px] lg:h-[80px] max-[640px]:h-[60px]
-                    sm:min-w-[100px] md:min-w-[110px] lg:min-w-[140px] xl:min-w-[170px]
-                    animate-fadeIn
-                    ${todo.isCompleted ? "bg-[#78927A]/20 dark:bg-[#1e1e26]" : "bg-white dark:bg-[#25252f]"}
-            ${!isRecycleBin && !todo?.isCompleted ? " hover:bg-[#DCE8DE] dark:hover:bg-[#25352d]" : "opacity-80 cursor-not-allowed"}
-                `}
+          rounded-md 
+          shadow-[-1px_2px_4px_rgba(0,0,0,0.3)]
+          p-2
+          relative 
+          overflow-hidden 
+          flex flex-col 
+          items-center
+          transition-all duration-300 ease-in-out
+          cursor-pointer
+          hover:-translate-y-0.5
+          sm:h-[80px] lg:h-[80px] max-[640px]:h-[60px]
+          sm:min-w-[100px] md:min-w-[110px] lg:min-w-[140px] xl:min-w-[170px]
+          animate-fadeIn
+          ${todo.isCompleted ? "bg-[#78927A]/20 dark:bg-[#1e1e26]" : "bg-white dark:bg-[#25252f]"}
+          ${!isRecycleBin ? "hover:bg-[#DCE8DE] dark:hover:bg-[#25352d]" : "opacity-80 cursor-not-allowed"}
+        `}
       >
         {/* Locked overlay — blurs content until PIN is entered */}
         {isHidden && (
@@ -114,7 +104,6 @@ function TodosCard({ todo, isRecycleBin }) {
         )}
 
         {/* Title...... */}
-
         <div
           className={`flex items-center gap-5 w-[96%] ${isHidden ? "blur-sm select-none" : ""}`}
         >
@@ -135,9 +124,9 @@ function TodosCard({ todo, isRecycleBin }) {
               <div className="bg-[#78927A] w-0.5 h-0.5 rounded-full shadow-[0px_0px_5px_2.5px_rgba(120,146,122,0.7)]"></div>
             )}
             <h2
-              className={`font-semibold  line-clamp-1 text-md max-[550px]:text-xs text-gray-900 dark:text-gray-100 ${todo.isCompleted ? "line-through text-gray-600 dark:text-gray-500" : ""}`}
+              className={`font-semibold line-clamp-1 text-md max-[550px]:text-xs text-gray-900 dark:text-gray-100 ${todo.isCompleted ? "line-through text-gray-600 dark:text-gray-500" : ""}`}
             >
-              {todo.text}
+              {todo.title}
             </h2>
 
             {/* 카테고리 뱃지 */}
@@ -154,7 +143,6 @@ function TodosCard({ todo, isRecycleBin }) {
         </div>
 
         {/* Footer Actions */}
-
         <div
           className={`flex items-center justify-between absolute bottom-3 left-3 right-3 max-[550px]:bottom-1.5 max-[550px]:left-2 max-[550px]:right-1.5 ${isHidden ? "pointer-events-none blur-sm" : ""}`}
         >
@@ -186,10 +174,10 @@ function TodosCard({ todo, isRecycleBin }) {
               )
             ))}
 
-          <div className="flex items-center gap-6  absolute right-0 bottom-0">
+          <div className="flex items-center gap-6 absolute right-0 bottom-0">
             {!isRecycleBin && (
               <div className="relative group">
-                {isHidden ? (
+                {todo.isLocked ? (
                   <TiLockClosed
                     onClick={handleLockToggle}
                     className="cursor-pointer text-md text-gray-600 hover:text-[#254F3C] hover:scale-120 transition-transform duration-200"
@@ -201,24 +189,22 @@ function TodosCard({ todo, isRecycleBin }) {
                   />
                 )}
                 <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 px-1 py-1 text-xs font-semibold text-white bg-[#254F3C] rounded-md shadow-[0px_0px_8px_2px_rgba(37,79,60,0.5)] opacity-0 scale-90 translate-y-1 group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 transition-all duration-300 ease-out pointer-events-none whitespace-nowrap">
-                  {isHidden ? "Unlock" : "Lock"}
+                  {todo.isLocked ? "Unlock" : "Lock"}
                 </span>
               </div>
             )}
 
             {!isRecycleBin && (
               <div className="relative group">
-                {!todo.isCompleted && (
-                  <div>
-                    <MdEdit
-                      onClick={() => openForm(todo)}
-                      className="max-[550px]:hidden cursor-pointer text-md text-gray-600 hover:text-green-600 hover:scale-120 transition-transform duration-200"
-                    />
-                    <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 px-1 py-1 text-xs font-semibold text-white bg-[#254F3C] rounded-md shadow-[0px_0px_8px_2px_rgba(37,79,60,0.5)] opacity-0 scale-90 translate-y-1 group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 transition-all duration-300 ease-out pointer-events-none whitespace-nowrap">
-                      Edit
-                    </span>
-                  </div>
-                )}
+                <div>
+                  <MdEdit
+                    onClick={() => openForm(todo)}
+                    className="max-[550px]:hidden cursor-pointer text-md text-gray-600 hover:text-green-600 hover:scale-120 transition-transform duration-200"
+                  />
+                  <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 px-1 py-1 text-xs font-semibold text-white bg-[#254F3C] rounded-md shadow-[0px_0px_8px_2px_rgba(37,79,60,0.5)] opacity-0 scale-90 translate-y-1 group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 transition-all duration-300 ease-out pointer-events-none whitespace-nowrap">
+                    Edit
+                  </span>
+                </div>
               </div>
             )}
 
