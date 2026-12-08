@@ -7,6 +7,7 @@ import ConfirmModal from "../Common/Confirm";
 import PinModal from "../Common/PinModal";
 import { FormatDateShort, FormatDate } from "../../hooks/FormateDate";
 import { BsCalendar2Check } from "react-icons/bs";
+import { RiUnpinLine } from "react-icons/ri";
 
 function TodosCard({ todo, isRecycleBin }) {
   const {
@@ -16,6 +17,7 @@ function TodosCard({ todo, isRecycleBin }) {
     restoreTodo,
     toggleComplete,
     toggleLock,
+    togglePin,
   } = UseTodo();
 
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
@@ -64,6 +66,11 @@ function TodosCard({ todo, isRecycleBin }) {
       // Locked and hidden -> PIN needed to view it
       setShowPinPrompt(true);
     }
+  };
+
+  const handlePinToggle = (e) => {
+    e.stopPropagation();
+    togglePin(todo.id);
   };
 
   const handleCardClick = () => {
@@ -148,8 +155,19 @@ function TodosCard({ todo, isRecycleBin }) {
             )}
           </div>
 
-          {todo.isPinned && (
-            <SiPinboard className="absolute top-2 right-3 max-[550px]:right-2.5 text-md text-[#D1AD68] transform scale-x-[-1] group-hover:opacity-100" />
+          {!isRecycleBin && (
+            <button
+              type="button"
+              onClick={handlePinToggle}
+              title={todo.isPinned ? "고정 해제" : "상단 고정"}
+              className="absolute top-2 right-3 max-[550px]:right-2.5 cursor-pointer hover:scale-115 transition-transform duration-200"
+            >
+              {todo.isPinned ? (
+                <SiPinboard className="text-md text-[#D1AD68] transform scale-x-[-1]" />
+              ) : (
+                <RiUnpinLine className="text-md text-gray-400 hover:text-[#254F3C] dark:hover:text-[#A9BDAA]" />
+              )}
+            </button>
           )}
         </div>
 
@@ -261,9 +279,7 @@ function TodosCard({ todo, isRecycleBin }) {
           classes={"bg-blue-500 hover:bg-blue-600"}
           isOpen={showRestoreConfirm}
           title={"할 일을 복원할까요?"}
-          message={
-            "휴지통에서 이 할 일을 복원하시겠습니까?"
-          }
+          message={"휴지통에서 이 할 일을 복원하시겠습니까?"}
           onCancel={() => setShowRestoreConfirm(false)}
           onConfirm={handleConfirmRestore}
         />
