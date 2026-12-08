@@ -134,7 +134,7 @@ function TodoForm({ selectedTodo, closeForm }) {
 
                 {/* Content Area */}
                 <textarea
-                    placeholder="Take a task..."
+                    placeholder="할 일을 입력하세요..."
                     value={text}
                     autoFocus
                     spellCheck="false"
