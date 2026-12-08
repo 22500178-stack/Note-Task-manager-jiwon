@@ -106,7 +106,7 @@ function NoteCard({ note, isRecycleBin }) {
                 {isHidden && (
                     <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-1.5 bg-white/70 backdrop-blur-sm">
                         <TiLockClosed className="text-2xl text-gray-500" />
-                        <span className="text-xs font-semibold text-gray-500">Locked</span>
+                        <span className="text-xs font-semibold text-gray-500">잠김</span>
                     </div>
                 )}
 
@@ -120,7 +120,7 @@ function NoteCard({ note, isRecycleBin }) {
                         }
 
                         <h2 className="font-semibold text-gray-800 dark:text-gray-100 line-clamp-1 text-md max-[550px]:text-sm overflow-hidden">
-                            {note.title ? note.title : "No Title"}
+                            {note.title ? note.title : "제목 없음"}
                         </h2>
                     </div>
 
@@ -135,7 +135,7 @@ function NoteCard({ note, isRecycleBin }) {
                 {/* Content....... */}
                 <div className={`w-full h-full overflow-hidden ${isHidden ? "blur-sm select-none" : ""}`}>
                     <p className="px-2 max-[550px]:px-1 py-0.5 text-gray-700 dark:text-gray-300 text-sm max-sm:text-xs truncate overflow-hidden text-ellipsis whitespace-normal line-clamp-4 max-sm:line-clamp-5">
-                        {note.content || "No description..."}
+                        {note.content || "내용 없음..."}
                     </p>
                 </div>
 
@@ -152,7 +152,7 @@ function NoteCard({ note, isRecycleBin }) {
                             <span
                                 className="absolute bottom-full left-1/1 -translate-x-1/2 mb-1.5 px-1 py-1 text-xs font-semibold text-white bg-[#594437] rounded-md shadow-[0px_0px_8px_2px_rgba(89,68,55,0.6)] opacity-0 scale-90 translate-y-1 group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 transition-all duration-300 ease-out pointer-events-none whitespace-nowrap"
                             >
-                                Restore
+                                복원
                             </span>
                         </div>
                     }
@@ -179,7 +179,7 @@ function NoteCard({ note, isRecycleBin }) {
                                 <span
                                     className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 px-1 py-1 text-xs font-semibold text-white bg-[#594437] rounded-md shadow-[0px_0px_8px_2px_rgba(89,68,55,0.6)] opacity-0 scale-90 translate-y-1 group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 transition-all duration-300 ease-out pointer-events-none whitespace-nowrap"
                                 >
-                                    {isHidden ? "Unlock" : "Lock"}
+                                    {isHidden ? "잠금 해제" : "잠금"}
                                 </span>
                             </div>
                         )}
@@ -194,7 +194,7 @@ function NoteCard({ note, isRecycleBin }) {
                                 <span
                                     className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 px-1 py-1 text-xs font-semibold text-white bg-[#594437] rounded-md shadow-[0px_0px_8px_2px_rgba(89,68,55,0.6)] opacity-0 scale-90 translate-y-1 group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 transition-all duration-300 ease-out pointer-events-none whitespace-nowrap"
                                 >
-                                    Edit
+                                    수정
                                 </span>
                             </div>
                         }
@@ -207,7 +207,7 @@ function NoteCard({ note, isRecycleBin }) {
                             <span
                                 className="absolute bottom-full left-1/12 -translate-x-1/2 mb-1.5 px-1 py-1 text-xs font-semibold text-white bg-[#594437] rounded-md shadow-[0px_0px_8px_2px_rgba(89,68,55,0.6)] opacity-0 scale-90 translate-y-1 group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 transition-all duration-300 ease-out pointer-events-none whitespace-nowrap"
                             >
-                                Delete
+                                삭제
                             </span>
                         </div>
 
@@ -219,18 +219,18 @@ function NoteCard({ note, isRecycleBin }) {
             {/* Delete Confirmation */}
             <ConfirmModal
                 isOpen={showDeleteConfirm}
-                confirmText={"Delete"}
+                confirmText={"삭제"}
                 classes={"bg-red-500 hover:bg-red-600"}
                 title={
-                    isRecycleBin
-                        ? "Permanently Delete Note?"
-                        : "Move Note to Recycle Bin?"
-                }
+                    isRecycleBin 
+                        ? "노트를 영구 삭제할까요?" 
+                        : "노트를 휴지통으로 이동할까요?"
+                    }
                 message={
-                    isRecycleBin
-                        ? "This action cannot be undone. Are you sure you want to delete this note permanently?"
-                        : "Are you sure you want to move this note to the recycle bin?"
-                }
+                    isRecycleBin 
+                        ? "이 작업은 되돌릴 수 없습니다. 노트를 영구적으로 삭제하시겠습니까?" 
+                        : "이 노트를 휴지통으로 이동하시겠습니까?"
+                    }
                 onCancel={() => setShowDeleteConfirm(false)}
                 onConfirm={handleConfirmDelete}
             />
@@ -238,11 +238,11 @@ function NoteCard({ note, isRecycleBin }) {
             {/* Restore Confirmation */}
             {isRecycleBin && (
                 <ConfirmModal
-                    confirmText={"Restore"}
+                    confirmText={"복원"}
                     classes={"bg-blue-500 hover:bg-blue-600"}
                     isOpen={showRestoreConfirm}
-                    title={"Restore Note?"}
-                    message={"Are you sure you want to restore this note from the recycle bin?"}
+                    title={"노트를 복원할까요?"}
+                    message={"휴지통에서 이 노트를 복원하시겠습니까?"}
                     onCancel={() => setShowRestoreConfirm(false)}
                     onConfirm={handleConfirmRestore}
                 />
