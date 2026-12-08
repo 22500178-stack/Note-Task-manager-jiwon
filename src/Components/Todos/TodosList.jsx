@@ -23,7 +23,8 @@ function TodosList({ activeFolder, searchInput, selectedCategory }) {
 
         return !todo.isDeleted && matchSearch && matchCategory;
 
-    });
+    })
+    .sort((a, b) => Number(Boolean(b.isPinned)) - Number(Boolean(a.isPinned)));
 
     if (filteredTodos.length === 0) {
         const hasAnyTodosAtAll = todos.length > 0;
