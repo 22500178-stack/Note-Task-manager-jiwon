@@ -15,7 +15,8 @@ function NoteList({ activeFolder, searchInput }) {
         if (activeFolder === "휴지통") return note.isDeleted && matchSearch;
 
         return !note.isDeleted && matchSearch;
-    });
+    })
+    .sort((a, b) => Number(Boolean(b.isPinned)) - Number(Boolean(a.isPinned)));
 
     if (filteredNotes.length === 0) {
         const hasAnyNotesAtAll = notes.length > 0;
