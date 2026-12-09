@@ -33,7 +33,6 @@ function TodosList({ activeFolder, searchInput, selectedCategory }) {
     if (activeFolder === "Recycle Bin")
       return todo.isDeleted && matchSearch && matchCategory;
 
-<<<<<<< HEAD
         // Todos -> Tasks 이름 통일 & 모든 줄 끝에 && matchCategory 추가
         if (activeFolder === "전체 할 일") return !todo.isDeleted && matchSearch && matchCategory;
         if (activeFolder === "고정된 할 일") return todo.isPinned && !todo.isDeleted && matchSearch && matchCategory;
@@ -118,57 +117,6 @@ function TodosList({ activeFolder, searchInput, selectedCategory }) {
                     isRecycleBin={activeFolder === "휴지통"}
                 />
             ))}
-=======
-    return !todo.isDeleted && matchSearch && matchCategory;
-  });
-
-  if (filteredTodos.length === 0) {
-    const hasAnyTodosAtAll = todos.length > 0;
-    const isSearching = searchInput.trim().length > 0;
-    const isAllView =
-      activeFolder === "All Todos" || activeFolder === "All Tasks";
-
-    // Case 1: Genuinely brand-new user — nothing created yet anywhere.
-    if (!hasAnyTodosAtAll && isAllView && !isSearching) {
-      return (
-        <div className="w-full flex flex-col items-center justify-center h-[60vh] text-gray-600 animate-fadeIn px-4">
-          <TodoIllustration />
-          <p className="font-semibold text-lg text-gray-800 mt-4">
-            Nothing on your plate yet.
-          </p>
-          <p className="text-sm text-gray-400 mt-1 text-center max-w-[260px]">
-            Add a task, big or small — this is where you'll track what needs
-            doing.
-          </p>
-          <button
-            onClick={() => openForm(null)}
-            className="mt-5 flex items-center gap-2 bg-[#254F3C] hover:bg-[#386B50] text-white text-sm font-medium px-5 py-2.5 rounded-full shadow-md hover:shadow-lg transition-all duration-300 cursor-pointer"
-          >
-            <LuListTodo className="text-base" />
-            Create your first task
-          </button>
-          <p className="text-xs text-gray-400 mt-3">
-            or just press{" "}
-            <kbd className="px-1.5 py-0.5 bg-gray-200 rounded text-gray-600 font-mono">
-              N
-            </kbd>
-          </p>
-        </div>
-      );
-    }
-
-    // Case 2: Searching and nothing matches.
-    if (isSearching) {
-      return (
-        <div className="w-full flex flex-col items-center justify-center h-[60vh] text-gray-600 animate-fadeIn px-4">
-          <LuInbox className="text-6xl mb-3 text-gray-400" />
-          <p className="font-semibold text-lg text-gray-800">
-            No matches for "{searchInput}"
-          </p>
-          <p className="text-sm text-gray-400 mt-1 text-center max-w-[260px]">
-            Try a different search term, or check another folder.
-          </p>
->>>>>>> 9b452e12c0bce19ab9ed472ec87da6720696191b
         </div>
       );
     }
